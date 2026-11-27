@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loopy | Criar conta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fundo: #fffaf6;
+            --roxo: #401737;
+            --coral: #f5685b;
+            --texto: #655765;
+            --borda: #eadbd8;
+            --erro: #c8372d;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background-color: var(--fundo);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--roxo);
+        }
+        /* NAVBAR */
+        .navbar {
+            height: 74px;
+            background-color: var(--fundo);
+            border-bottom: 1px solid #eee3dc;
+        }
+
+        .navbar-container {
+            max-width: 1480px;
+            margin: auto;
+        }
+
+        .logo {
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            color: var(--roxo);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--coral);
+        }
+
+        .btn-criar {
+            background-color: var(--coral);
+            color: rgb(255, 255, 255);
+            padding: 11px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .btn-criar:hover {
+            background-color: #e65348;
+            color: white;
+        }
+
+        /* LAYOUT */
+        .cadastro-container { min-height: calc(100vh - 74px); }
+        .cadastro-imagem-area {
+            background-color: var(--fundo);
+            padding: 24px 20px;
+            display: flex;
+        }
+        .imagem-card {
+            position: relative;
+            flex: 1;
+            min-height: 760px;
+            border-radius: 26px;
+            overflow: hidden;
+            background-image:
+                linear-gradient(to bottom, rgba(42, 15, 38, 0.03) 25%, rgba(42, 15, 38, 0.30) 55%, rgba(42, 15, 38, 0.90) 100%),
+                url('img/cadastro-hero.jpg'),
+                url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1200&q=90');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .logo-imagem {
+            position: absolute;
+            top: 44px;
+            left: 38px;
+            line-height: 1;
+            color: white;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            text-decoration: none;
+        }
+        .logo-imagem span { color: var(--coral); }
+        .frase-imagem {
+            position: absolute;
+            bottom: 38px;
+            left: 38px;
+            right: 35px;
+            margin: 0;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(25px, 2.7vw, 42px);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .cadastro-form-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background-color: #fffdfb;
+        }
+        .cadastro-form { width: 100%; max-width: 510px; }
+        .cadastro-subtitulo {
+            color: var(--coral);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        .cadastro-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--roxo);
+            margin-bottom: 8px;
+        }
+        .cadastro-descricao {
+            font-size: 16px;
+            color: var(--texto);
+            margin-bottom: 30px;
+        }
+        /* FORMULÁRIO */
+        .form-group { margin-bottom: 18px; }
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--roxo);
+            margin-bottom: 8px;
+        }
+        .form-control {
+            height: 53px;
+            border: 1px solid var(--borda);
+            border-radius: 13px;
+            background-color: white;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: var(--roxo);
+            box-shadow: none;
+        }
+        .form-control:focus {
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(245, 104, 91, .10);
+        }
+        .form-control::placeholder { color: #938a96; }
+        .form-control.is-invalid {
+            border-color: var(--erro);
+            background-image: none;
+            padding-right: 16px;
+        }
+        .form-control.is-invalid:focus { box-shadow: 0 0 0 3px rgba(200, 55, 45, .12); }
+        .invalid-feedback {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--erro);
+        }
+        /* CARDS DE RÁDIO */
+        fieldset { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; }
+        legend { float: none; width: 100%; padding: 0; }
+        .radio-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .radio-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            height: 46px;
+            margin: 0;
+            background-color: white;
+            border: 1px solid var(--borda);
+            border-radius: 13px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--roxo);
+            cursor: pointer;
+            transition: .2s;
+        }
+        .radio-card:hover { border-color: #dcc7c3; }
+        .radio-card input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .radio-bolinha {
+            flex: 0 0 15px;
+            width: 15px;
+            height: 15px;
+            border: 1.5px solid #6f5f6e;
+            border-radius: 50%;
+            background-color: white;
+            transition: .2s;
+        }
+        .radio-card:has(input:checked) { background-color: #fff3f1; border-color: #f7c5bf; }
+        .radio-card input:checked + .radio-bolinha {
+            border-color: var(--coral);
+            background-color: var(--coral);
+            box-shadow: inset 0 0 0 3px white;
+        }
+        .radio-card:has(input:focus-visible) {
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(245, 104, 91, .15);
+        }
+        /* BOTÃO E TEXTOS */
+        .btn-cadastro {
+            width: 100%;
+            height: 49px;
+            background-color: var(--coral);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            transition: .3s;
+        }
+        .btn-cadastro:hover { background-color: #e65348; color: white; }
+        .login-texto {
+            text-align: center;
+            color: #827582;
+            font-size: 12px;
+            margin: 23px 0 0;
+        }
+        .login-texto a { color: var(--coral); font-weight: 700; text-decoration: none; }
+        .login-texto a:hover { text-decoration: underline; }
+        .texto-legal {
+            text-align: center;
+            color: #8d8a9a;
+            font-size: 10px;
+            margin: 26px 0 0;
+        }
+        .texto-legal a { color: #8d8a9a; text-decoration: none; }
+        .texto-legal a:hover { text-decoration: underline; }
+        /* RESPONSIVO */
+        @media (max-width: 991px) {
+            .imagem-card { min-height: 520px; }
+            .cadastro-form-area { padding: 65px 35px; }
+        }
+        @media (max-width: 576px) {
+            .navbar { height: 65px; }
+            .logo { font-size: 25px; }
+            .btn-criar { padding: 9px 15px; font-size: 12px; }
+            .cadastro-imagem-area { padding: 15px; }
+            .imagem-card { min-height: 400px; border-radius: 20px; }
+            .logo-imagem { top: 25px; left: 25px; font-size: 25px; }
+            .frase-imagem { left: 25px; right: 25px; bottom: 25px; font-size: 29px; }
+            .cadastro-form-area { padding: 50px 25px 60px; }
+            .cadastro-titulo { font-size: 35px; }
+            .cadastro-descricao { font-size: 14px; }
+            .radio-card { gap: 6px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container-fluid navbar-container px-4 px-lg-5 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="logo">loopy<span>.</span></a>
+            <div class="d-flex align-items-center">
+                <a href="login.html" class="btn-criar">Entrar</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container-fluid p-0">
+        <div class="row g-0 cadastro-container">
+            <!-- IMAGEM -->
+            <div class="col-lg-5 cadastro-imagem-area ">
+                <div class="imagem-card" role="img" aria-label="Casal sorrindo em um terraço ao pôr do sol">
+                    <a href="index.html" class="logo-imagem">loopy<span>.</span></a>
+                    <h2 class="frase-imagem">“A melhor parte de conhecer alguém é descobrir tudo o que ainda não foi dito.”</h2>
+                </div>
+            </div>
+            <!-- FORMULÁRIO -->
+            <div class="col-lg-7 cadastro-form-area">
+                <div class="cadastro-form">
+                    <div class="cadastro-subtitulo">BEM-VINDO À LOOPY</div>
+                    <h1 class="cadastro-titulo">Crie sua conta</h1>
+                    <p class="cadastro-descricao">Leva menos de dois minutos para começar.</p>
+                    <form id="formCadastro" novalidate>
+                        <div class="form-group">
+                            <label for="nome" class="form-label">Como podemos te chamar?</label>
+                            <input type="text" class="form-control" id="nome" name="nome" placeholder="Seu nome" autocomplete="given-name" required>
+                            <div class="invalid-feedback">Informe como podemos te chamar.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">E-mail</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="voce@email.com" autocomplete="email" required>
+                            <div class="invalid-feedback">Informe um e-mail válido.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="senha" class="form-label">Senha</label>
+                            <input type="password" class="form-control" id="senha" name="senha" placeholder="Mínimo de 8 caracteres" autocomplete="new-password" minlength="8" required>
+                            <div class="invalid-feedback">A senha deve ter no mínimo 8 caracteres.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="nascimento" class="form-label">Data de nascimento</label>
+                            <input type="date" class="form-control" id="nascimento" name="nascimento" autocomplete="bday" required>
+                            <div class="invalid-feedback" id="erroNascimento">Informe sua data de nascimento.</div>
+                        </div>
+                        <fieldset>
+                            <legend class="form-label">Eu me identifico como</legend>
+                            <div class="radio-cards">
+                                <label class="radio-card">
+                                    <input type="radio" name="genero" value="Mulher" checked>
+                                    <span class="radio-bolinha" aria-hidden="true"></span>Mulher
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="genero" value="Homem">
+                                    <span class="radio-bolinha" aria-hidden="true"></span>Homem
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="genero" value="Outro">
+                                    <span class="radio-bolinha" aria-hidden="true"></span>Outro
+                                </label>
+                            </div>
+                        </fieldset>
+                        <button type="submit" class="btn btn-cadastro">Criar minha conta</button>
+                        <p class="login-texto">Já tem uma conta? <a href="login.html">Entrar</a></p>
+                        <p class="texto-legal">Ao continuar, você concorda com nossos <a href="#">Termos</a> e <a href="#">Política de Privacidade</a>.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/loopy.js"></script>
+    <script>
+        (function () {
+            'use strict';
+            var PROXIMA_PAGINA = 'onboarding.html';
+            var form = document.getElementById('formCadastro');
+            var campoNome = document.getElementById('nome');
+            var campoEmail = document.getElementById('email');
+            var campoSenha = document.getElementById('senha');
+            var campoNasc = document.getElementById('nascimento');
+            var erroNasc = document.getElementById('erroNascimento');
+
+            // Não permite datas futuras
+            campoNasc.max = new Date().toISOString().split('T')[0];
+
+            function marcar(campo, valido) {
+                campo.classList.toggle('is-invalid', !valido);
+                return valido;
+            }
+
+            function calcularIdade(isoData) {
+                var p = isoData.split('-').map(Number);
+                var hoje = new Date();
+                var idade = hoje.getFullYear() - p[0];
+                var fez = hoje.getMonth() + 1 > p[1] || (hoje.getMonth() + 1 === p[1] && hoje.getDate() >= p[2]);
+                return fez ? idade : idade - 1;
+            }
+
+            function validarNome() { return marcar(campoNome, campoNome.value.trim().length >= 2); }
+            function validarEmail() { campoEmail.nextElementSibling.textContent = 'Informe um e-mail válido.'; return marcar(campoEmail, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(campoEmail.value.trim())); }
+            function validarSenha() { return marcar(campoSenha, campoSenha.value.length >= 8); }
+
+            function validarNascimento() {
+                if (!campoNasc.value) {
+                    erroNasc.textContent = 'Informe sua data de nascimento.';
+                    return marcar(campoNasc, false);
+                }
+                var idade = calcularIdade(campoNasc.value);
+                if (idade < 18) {
+                    erroNasc.textContent = 'Você precisa ter 18 anos ou mais para criar uma conta.';
+                    return marcar(campoNasc, false);
+                }
+                if (idade > 120) {
+                    erroNasc.textContent = 'Informe uma data de nascimento válida.';
+                    return marcar(campoNasc, false);
+                }
+                return marcar(campoNasc, true);
+            }
+
+            // Remove o erro ao voltar a digitar
+            [
+                [campoNome, validarNome],
+                [campoEmail, validarEmail],
+                [campoSenha, validarSenha],
+                [campoNasc, validarNascimento]
+            ].forEach(function (par) {
+                par[0].addEventListener('input', function () {
+                    if (par[0].classList.contains('is-invalid')) par[1]();
+                });
+            });
+
+            form.addEventListener('submit', async function (evento) {
+                evento.preventDefault();
+                var resultados = [validarNome(), validarEmail(), validarSenha(), validarNascimento()];
+                if (resultados.indexOf(false) !== -1) {
+                    var primeiroErro = form.querySelector('.is-invalid');
+                    if (primeiroErro) primeiroErro.focus();
+                    return;
+                }
+                // CRIAR A CONTA (a senha é guardada como hash, nunca em texto puro)
+                var genero = form.querySelector('input[name="genero"]:checked');
+                // Se js/loopy.js não estiver disponível, segue direto (protótipo de apresentação)
+                var resultado = { ok: true };
+                if (typeof criarConta === 'function') {
+                    resultado = await criarConta({
+                        nome: campoNome.value.trim(),
+                        email: campoEmail.value.trim(),
+                        senha: campoSenha.value,
+                        nascimento: campoNasc.value,
+                        genero: genero ? genero.value : 'Outro'
+                    });
+                }
+                if (!resultado.ok) {
+                    campoEmail.nextElementSibling.textContent = resultado.erro;
+                    marcar(campoEmail, false);
+                    campoEmail.focus();
+                    return;
+                }
+                // Conta criada: vai para o onboarding
+                window.location.href = PROXIMA_PAGINA;
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,977 @@
+<!doctype html>
+
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Loopy — Meu perfil</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800\&family=Playfair+Display:wght@600;700\&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root {
+
+      --page: #fffaf6;
+
+      --ink: #32102f;
+
+      --muted: #8d7d89;
+
+      --line: #eadbd8;
+
+      --coral: #fa685d;
+
+      --coral-dark: #f45e54;
+
+    }
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    margin: 0;
+
+    background: var(--page);
+
+    color: var(--ink);
+
+    font-family: "DM Sans", sans-serif;
+
+}
+
+    .topbar{height:72px;border-bottom:1px solid var(--line);padding:0 4%;background:rgba(255,250,246,.98)}
+
+    .brand{color:#32152f;font-family:"DM Sans",sans-serif;font-size:29px;font-weight:800;letter-spacing:-1.8px;text-decoration:none;line-height:1}
+
+    .brand span{color:var(--coral)}
+
+    .main-nav{height:100%;display:flex;align-items:stretch;gap:5px}
+
+    .main-nav a{display:flex;align-items:center;padding:0 19px;color:#81777e;font-family:"DM Sans",sans-serif;font-size:13px;font-weight:700;text-decoration:none;border-bottom:2px solid transparent}
+
+    .main-nav a:hover,.main-nav a.active{color:var(--ink);border-bottom-color:var(--coral)}
+
+.page-wrap {
+
+    max-width: 1125px;
+
+    margin: 49px auto 16px;
+
+    padding: 0;
+
+}
+
+.content-row {
+
+    margin-top: 36px;
+
+}
+
+.eyebrow {
+
+    color: #f05249;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.35px;
+
+    margin-bottom: 15px;
+
+}
+
+h1 {
+
+    font-family: "Playfair Display", Georgia, serif;
+
+    font-size: 40px;
+
+    font-weight: 700;
+
+    letter-spacing: -.8px;
+
+    margin: 0 0 9px;
+
+    color: #32102f;
+
+}
+
+.subtitle {
+
+    color: #867987;
+
+    font-size: 12px;
+
+    margin: 0;
+
+}
+
+.completion {
+
+    width: 210px;
+
+    margin: 0 0 20px auto;
+
+}
+
+.completion-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 10px;
+
+}
+
+.completion strong {
+
+    color: #f05249;
+
+    font-size: 15px;
+
+}
+
+.completion span {
+
+    color: #8d7d89;
+
+    font-size: 10px;
+
+}
+
+.progress {
+
+    height: 5px;
+
+    background: #eadfdd;
+
+    border-radius: 10px;
+
+}
+
+.progress-bar {
+
+    background: var(--coral);
+
+    border-radius: 10px;
+
+}
+
+.panel {
+
+    border: 1px solid var(--line);
+
+    border-radius: 20px;
+
+    background: #fff;
+
+    min-height: 560px;
+
+    padding: 28px;
+
+}
+
+.panel-title {
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    margin: 0 0 6px;
+
+    color: #3b1738;
+
+}
+
+.hint {
+
+    color: #918391;
+
+    font-size: 10px;
+
+    margin: 0;
+
+}
+
+.form-panel {
+
+    padding: 28px;
+
+}
+
+.photo-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    grid-template-rows: 160px 160px;
+
+    gap: 12px;
+
+    margin-top: 22px;
+
+}
+
+.photo-slot {
+
+    border: 1px dashed #dfc9c4;
+
+    border-radius: 16px;
+
+    background: #fffaf6;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #9a8290;
+
+    font-size: 9px;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    position: relative;
+
+    min-width: 0;
+
+}
+
+.photo-slot.main {
+
+    grid-row: span 2;
+
+}
+
+.photo-slot svg {
+
+    width: 20px;
+
+    height: 20px;
+
+    stroke: var(--coral);
+
+    stroke-width: 1.8;
+
+    fill: none;
+
+    margin-bottom: 8px;
+
+}
+
+.photo-slot img {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+.photo-slot input {
+
+    display: none;
+
+}
+
+.photo-note {
+
+    color: #a58c71;
+
+    font-size: 9px;
+
+    margin-top: 16px;
+
+}
+
+.photo-note span {
+
+    font-size: 14px;
+
+    margin-right: 5px;
+
+}
+
+.field-label {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    margin: 0 0 9px;
+
+    color: #32102f;
+
+}
+
+.counter {
+
+    color: #8d7d89;
+
+    font-size: 9px;
+
+    font-weight: 400;
+
+}
+
+.form-control {
+
+    border: 1px solid #eadbd8;
+
+    border-radius: 12px;
+
+    color: #4d3b4b;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    box-shadow: none !important;
+
+}
+
+.form-control::placeholder {
+
+    color: #93858f;
+
+    opacity: 1;
+
+}
+
+textarea.form-control {
+
+    height: 112px;
+
+    resize: vertical;
+
+    padding: 14px 16px;
+
+}
+
+.section-field {
+
+    margin-bottom: 22px;
+
+}
+
+.interest-add {
+
+    border: 1px dashed #e8c9c3;
+
+    border-radius: 20px;
+
+    color: #f05e54;
+
+    font-size: 10px;
+
+    padding: 6px 12px;
+
+    background: #fff;
+
+}
+
+.interest-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-top: 9px;
+
+}
+
+.interest-tag {
+
+    background: #fff3ef;
+
+    border-radius: 20px;
+
+    padding: 5px 10px;
+
+    font-size: 10px;
+
+    color: #754b68;
+
+}
+
+.location-wrap {
+
+    position: relative;
+
+}
+
+.location-wrap .pin {
+
+    position: absolute;
+
+    left: 15px;
+
+    top: 14px;
+
+    color: var(--coral);
+
+    font-size: 17px;
+
+}
+
+.location-wrap input {
+
+    padding-left: 42px;
+
+    height: 52px;
+
+}
+
+.normal-input {
+
+    height: 52px;
+
+    padding: 0 16px;
+
+}
+
+.form-actions {
+
+    border-top: 1px solid #eee2df;
+
+    margin-top: 22px;
+
+    padding-top: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+.delete-link {
+
+    color: #dc625b;
+
+    font-size: 10px;
+
+    text-decoration: underline;
+
+}
+
+.save-btn {
+
+    background: var(--coral);
+
+    color: #fff;
+
+    border: 0;
+
+    border-radius: 28px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    padding: 14px 28px;
+
+    min-width: 150px;
+
+}
+
+.save-btn:hover {
+
+    background: var(--coral-dark);
+
+    color: #fff;
+
+}
+
+@media (max-width: 1199px) {
+
+    .page-wrap {
+
+        margin-left: 24px;
+
+        margin-right: 24px;
+
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .topbar{height:66px;padding:0 16px}
+
+    .brand{font-size:25px}
+
+    .main-nav a{padding:0 9px;font-size:11px}
+
+    .page-wrap {
+
+        margin: 32px 16px 20px;
+
+    }
+
+    h1 {
+
+        font-size: 34px;
+
+    }
+
+    .completion {
+
+        margin: 24px 0 0;
+
+        width: 100%;
+
+        max-width: 240px;
+
+    }
+
+    .content-row {
+
+        margin-top: 24px;
+
+    }
+
+    .panel {
+
+        min-height: unset;
+
+        padding: 22px;
+
+    }
+
+    .photo-grid {
+
+        grid-template-rows: 140px 140px;
+
+    }
+
+    .form-panel {
+
+        margin-top: 16px;
+
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .brand {
+
+        font-size: 25px;
+
+    }
+
+    .topbar{padding:0 12px}
+
+    .brand{font-size:22px}
+
+    .main-nav{gap:0}
+
+    .main-nav a{padding:0 6px;font-size:10px}
+
+    .photo-grid {
+
+        grid-template-rows: 125px 125px;
+
+        gap: 8px;
+
+    }
+
+}
+
+    .topbar { position: relative; }
+
+    .topbar .main-nav {
+
+        position: absolute;
+
+        left: 50%;
+
+        transform: translateX(-50%);
+
+    }
+
+    @media (max-width: 480px) {
+
+        .topbar .main-nav { left: 50%; }
+
+    }
+
+</style>
+
+</head>
+
+<body>
+
+  <header class="topbar d-flex align-items-center justify-content-between">
+
+    <a class="brand" href="descobrir.html" aria-label="Loopy">loopy<span>.</span></a>
+
+    <nav class="main-nav" aria-label="Navegação principal">
+
+      <a href="descobrir.html">Descobrir</a>
+
+      <a href="matches.html">Matches</a>
+
+      <a href="perfil_loopy.html" class="active">Perfil</a>
+
+    </nav>
+
+  </header>
+
+  <main class="page-wrap">
+
+    <div class="row align-items-end g-3">
+
+      <div class="col-md-8">
+
+        <div class="eyebrow">SUA MELHOR VERSÃO</div>
+
+        <h1>Meu perfil</h1>
+
+        <p class="subtitle">Quanto mais autêntico, melhores as conexões.</p>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="completion">
+
+          <div class="completion-top"><strong id="progressValue">20%</strong><span>Complete seu perfil</span></div>
+
+          <div class="progress" role="progressbar" aria-label="Progresso do perfil" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" id="progressBar" style="width:0%; transition:width .4s ease;"></div></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="row content-row g-4">
+
+      <div class="col-lg-5">
+
+        <section class="panel h-100">
+
+          <h2 class="panel-title">Suas fotos</h2>
+
+          <p class="hint">Adicione até 3 fotos que mostrem quem você é.</p>
+
+          <div class="photo-grid">
+
+            <label class="photo-slot main">
+
+              <input type="file" accept="image/*" onchange="previewPhoto(this)">
+
+              <svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+
+              <span>Adicionar foto<br>principal</span>
+
+            </label>
+
+            <label class="photo-slot">
+
+              <input type="file" accept="image/*" onchange="previewPhoto(this)">
+
+              <svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+
+              <span>Adicionar foto</span>
+
+            </label>
+
+            <label class="photo-slot">
+
+              <input type="file" accept="image/*" onchange="previewPhoto(this)">
+
+              <svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+
+              <span>Adicionar foto</span>
+
+            </label>
+
+          </div>
+
+          <p class="photo-note"><span>✧</span> Perfis com mais fotos recebem mais curtidas.</p>
+
+        </section>
+
+      </div>
+
+      <div class="col-lg-7">
+
+        <section class="panel form-panel h-100">
+
+          <form id="profileForm">
+
+            <div class="section-field">
+
+              <label class="field-label" for="about">Sobre mim <span class="counter"><span id="count">0</span>/300</span></label>
+
+              <textarea class="form-control" id="about" maxlength="300" placeholder="Conte um pouco sobre você, seus gostos e o que procura."></textarea>
+
+            </div>
+
+            <div class="section-field">
+
+              <div class="field-label">Meus interesses</div>
+
+              <button type="button" class="interest-add" data-bs-toggle="modal" data-bs-target="#interestModal">+ Adicionar</button>
+
+              <div class="interest-tags" id="interestTags"></div>
+
+            </div>
+
+            <div class="section-field">
+
+              <label class="field-label" for="city">Localização</label>
+
+              <div class="location-wrap">
+
+                <span class="pin">♧</span>
+
+                <input class="form-control" id="city" placeholder="Sua cidade">
+
+              </div>
+
+            </div>
+
+            <div class="section-field mb-0">
+
+              <label class="field-label" for="job">Trabalho</label>
+
+              <input class="form-control normal-input" id="job" placeholder="Sua profissão">
+
+            </div>
+
+            <div class="form-actions">
+
+                <a class="delete-link" href="#" onclick="clearProfile(event)">Limpar perfil</a>
+
+                <button type="submit" class="btn save-btn">Salvar alterações</button>
+
+            </div>
+
+          </form>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <div class="modal fade" id="interestModal" tabindex="-1" aria-labelledby="interestModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border:1px solid var(--line); border-radius:20px;">
+        <div class="modal-header" style="border-bottom:1px solid var(--line);">
+          <h5 class="modal-title" id="interestModalLabel" style="color:var(--ink); font-weight:700;">Adicionar interesse</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <label for="newInterest" class="field-label">Qual é um dos seus interesses?</label>
+          <input type="text" class="form-control normal-input" id="newInterest" maxlength="35"
+                 placeholder="Ex.: Música, viagens, leitura">
+          <small id="interestError" class="text-danger d-none">Digite um interesse antes de adicionar.</small>
+        </div>
+        <div class="modal-footer" style="border-top:1px solid var(--line);">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn save-btn" onclick="addInterest()">Adicionar interesse</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/loopy.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const about = document.getElementById('about');
+      const city = document.getElementById('city');
+      const job = document.getElementById('job');
+      const interestTags = document.getElementById('interestTags');
+      const progressValue = document.getElementById('progressValue');
+      const progressBar = document.getElementById('progressBar');
+      const profileForm = document.getElementById('profileForm');
+      const interestModal = document.getElementById('interestModal');
+
+      // Esta função pertence ao arquivo externo loopy.js. A página continua
+      // funcionando mesmo se esse arquivo não estiver disponível.
+      if (typeof window.exigirPerfilCompleto === 'function') {
+        window.exigirPerfilCompleto();
+      }
+
+      function updateProgress() {
+        let score = 0;
+
+        // Cada etapa concluída acrescenta sua parte ao progresso.
+        if (document.querySelector('.photo-slot img')) score += 30;
+        if (about && about.value.trim().length > 0) score += 25;
+        if (interestTags && interestTags.children.length > 0) score += 15;
+        if (city && city.value.trim().length > 0) score += 15;
+        if (job && job.value.trim().length > 0) score += 15;
+
+        score = Math.min(score, 100);
+
+        if (progressValue) progressValue.textContent = score + '%';
+        if (progressBar) {
+          progressBar.style.width = score + '%';
+          progressBar.setAttribute('aria-valuenow', String(score));
+        }
+      }
+
+      // Atualiza a barra enquanto o usuário preenche os campos.
+      [about, city, job].forEach(function (field) {
+        if (field) field.addEventListener('input', function () {
+          if (field === about) {
+            document.getElementById('count').textContent = about.value.length;
+          }
+          updateProgress();
+        });
+      });
+
+      window.previewPhoto = function (input) {
+        const slot = input.closest('.photo-slot');
+        if (!slot) return;
+
+        const oldImage = slot.querySelector('img');
+        if (oldImage) oldImage.remove();
+
+        if (input.files && input.files[0]) {
+          const image = document.createElement('img');
+          image.src = URL.createObjectURL(input.files[0]);
+          image.alt = 'Foto selecionada';
+          slot.appendChild(image);
+        }
+
+        updateProgress();
+      };
+
+      window.addInterest = function () {
+        const input = document.getElementById('newInterest');
+        const error = document.getElementById('interestError');
+        const value = input.value.trim();
+
+        if (!value) {
+          error.classList.remove('d-none');
+          input.focus();
+          return;
+        }
+
+        const tag = document.createElement('span');
+        tag.className = 'interest-tag';
+        tag.textContent = value;
+        interestTags.appendChild(tag);
+
+        input.value = '';
+        error.classList.add('d-none');
+        updateProgress();
+
+        if (window.bootstrap && interestModal) {
+          window.bootstrap.Modal.getOrCreateInstance(interestModal).hide();
+        }
+      };
+
+      if (interestModal) {
+        interestModal.addEventListener('shown.bs.modal', function () {
+          document.getElementById('newInterest').focus();
+        });
+        interestModal.addEventListener('hidden.bs.modal', function () {
+          document.getElementById('interestError').classList.add('d-none');
+        });
+      }
+
+      if (profileForm) {
+        profileForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          updateProgress();
+          alert('Alterações salvas! (Demonstração visual)');
+        });
+      }
+
+      window.clearProfile = function (event) {
+        event.preventDefault();
+
+        if (!confirm('Tem certeza de que deseja limpar todo o seu perfil?')) return;
+
+        about.value = '';
+        city.value = '';
+        job.value = '';
+        document.getElementById('count').textContent = '0';
+        interestTags.innerHTML = '';
+
+        document.querySelectorAll('.photo-slot').forEach(function (slot) {
+          const image = slot.querySelector('img');
+          if (image) image.remove();
+
+          const fileInput = slot.querySelector('input[type="file"]');
+          if (fileInput) fileInput.value = '';
+        });
+
+        updateProgress();
+        alert('Seu perfil foi limpo com sucesso!');
+      };
+
+      // Preenche o perfil com o que foi preenchido no onboarding
+      const dadosOnboarding = typeof carregarDadosDoOnboarding === 'function' ? carregarDadosDoOnboarding() : null;
+      if (dadosOnboarding) {
+        about.value = dadosOnboarding.bio || '';
+        document.getElementById('count').textContent = about.value.length;
+        city.value = dadosOnboarding.cidade || '';
+        (dadosOnboarding.interesses || []).forEach(function (nome) {
+          const tag = document.createElement('span');
+          tag.className = 'interest-tag';
+          tag.textContent = nome;
+          interestTags.appendChild(tag);
+        });
+        if (dadosOnboarding.fotoPerfil) {
+          const slot = document.querySelector('.photo-slot.main');
+          const image = document.createElement('img');
+          image.src = dadosOnboarding.fotoPerfil;
+          image.alt = 'Foto de perfil';
+          slot.appendChild(image);
+        }
+      }
+
+      // Calcula o estado inicial da barra ao abrir a página.
+      updateProgress();
+    });
+  </script>
+
+</body>
+
+</html>

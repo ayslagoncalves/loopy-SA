@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loopy | Recuperar senha</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================
+           1. VARIÁVEIS
+           ========================================================== */
+        :root {
+            --fundo: #fffaf6;
+            --roxo: #401737;
+            --coral: #f5685b;
+            --coral-hover: #e65348;
+            --texto: #655765;
+            --borda: #eadbd8;
+            --erro: #c8372d;
+            --sucesso: #2f7d4f;
+        }
+
+        /* ==========================================================
+           2. BASE
+           ========================================================== */
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--fundo);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--roxo);
+        }
+
+        /* ==========================================================
+           3. NAVBAR
+           ========================================================== */
+        .navbar {
+            height: 74px;
+            background: var(--fundo);
+            border-bottom: 1px solid #eee3dc;
+            padding: 0 clamp(20px, 4.8vw, 76px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            color: var(--roxo);
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--coral); }
+
+        .btn-entrar-nav {
+            color: var(--roxo);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* ==========================================================
+           4. LAYOUT DA PÁGINA
+           ========================================================== */
+        .fundo {
+            min-height: calc(100vh - 74px);
+            padding: 40px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cartao { width: min(510px, 100%); }
+
+        .subtitulo {
+            color: var(--coral);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 8px;
+        }
+
+        .descricao {
+            font-size: 16px;
+            color: var(--texto);
+            margin-bottom: 30px;
+        }
+
+        /* ==========================================================
+           5. FORMULÁRIO
+           ========================================================== */
+        .form-group { margin-bottom: 18px; }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            height: 53px;
+            border: 1px solid var(--borda);
+            border-radius: 13px;
+            background: white;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: var(--roxo);
+            box-shadow: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(245, 104, 91, .10);
+        }
+
+        .form-control::placeholder { color: #938a96; }
+
+        .btn-enviar {
+            width: 100%;
+            height: 49px;
+            margin-top: 6px;
+            background: var(--coral);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            transition: .3s;
+        }
+
+        .btn-enviar:hover {
+            background: var(--coral-hover);
+            color: white;
+        }
+
+        .erro {
+            color: var(--erro);
+            font-size: 12px;
+            font-weight: 600;
+            margin: 0 0 14px;
+        }
+
+        .voltar {
+            text-align: center;
+            color: #827582;
+            font-size: 12px;
+            margin-top: 23px;
+        }
+
+        .voltar a {
+            color: var(--coral);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .voltar a:hover { text-decoration: underline; }
+
+        /* ==========================================================
+           6. MODAL DE SENHA REDEFINIDA
+           ========================================================== */
+        .modal-loopy {
+            border: none;
+            border-radius: 26px;
+            background: #fffdfb;
+            color: var(--roxo);
+            padding: 16px;
+        }
+
+        .modal-loopy .modal-body {
+            padding: 36px 28px 32px;
+        }
+
+        .modal-icone {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: #e9f5ee;
+            color: var(--sucesso);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .modal-texto {
+            font-size: 15px;
+            color: var(--texto);
+            margin-bottom: 26px;
+        }
+
+        .btn-modal-ok {
+            min-width: 140px;
+            height: 49px;
+            background: var(--coral);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            transition: .3s;
+        }
+
+        .btn-modal-ok:hover {
+            background: var(--coral-hover);
+            color: white;
+        }
+
+        /* ==========================================================
+           7. RESPONSIVIDADE
+           ========================================================== */
+        @media (max-width: 576px) {
+            .navbar { height: 65px; }
+            .logo { font-size: 25px; }
+            .titulo { font-size: 35px; }
+            .descricao { font-size: 14px; }
+            .modal-titulo { font-size: 24px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">loopy<span>.</span></a>
+        <a href="login.html" class="btn-entrar-nav">Entrar</a>
+    </nav>
+
+
+    <!-- CONTEÚDO -->
+    <main class="fundo">
+        <div class="cartao">
+
+            <div class="subtitulo">RECUPERAR ACESSO</div>
+            <h1 class="titulo">Esqueceu sua senha?</h1>
+            <p class="descricao">Confirme os dados do seu cadastro para criar uma nova senha.</p>
+
+            <form id="formRecuperar" novalidate>
+
+                <div class="form-group">
+                    <label for="email" class="form-label">E-mail</label>
+                    <input type="email" class="form-control" id="email"
+                           placeholder="voce@email.com" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nascimento" class="form-label">Data de nascimento</label>
+                    <input type="date" class="form-control" id="nascimento"
+                           autocomplete="bday" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="novaSenha" class="form-label">Nova senha</label>
+                    <input type="password" class="form-control" id="novaSenha"
+                           placeholder="Mínimo de 8 caracteres" autocomplete="new-password"
+                           minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmarSenha" class="form-label">Confirmar nova senha</label>
+                    <input type="password" class="form-control" id="confirmarSenha"
+                           placeholder="Repita a nova senha" autocomplete="new-password" required>
+                </div>
+
+                <p class="erro" id="mensagemErro" hidden></p>
+
+                <button type="submit" class="btn btn-enviar">Redefinir senha</button>
+
+                <p class="voltar">
+                    Lembrou da senha? <a href="login.html">Voltar ao login</a>
+                </p>
+
+            </form>
+
+        </div>
+    </main>
+
+
+    <!-- MODAL: SENHA REDEFINIDA -->
+    <div class="modal fade" id="modalSenhaRedefinida" tabindex="-1"
+         aria-labelledby="modalSenhaTitulo" aria-hidden="true"
+         data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-loopy">
+                <div class="modal-body text-center">
+
+                    <div class="modal-icone">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2.6"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+
+                    <h2 class="modal-titulo" id="modalSenhaTitulo">Senha Redefinida com sucesso</h2>
+
+                    <p class="modal-texto">
+                        Sua nova senha já está ativa. Faça login para continuar suas conversas.
+                    </p>
+
+                    <button type="button" class="btn btn-modal-ok" id="btnModalOk">OK</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/loopy.js"></script>
+
+    <script>
+        /* ----------------------------------------------------------
+           Elementos
+           ---------------------------------------------------------- */
+        var formulario   = document.getElementById('formRecuperar');
+        var campoEmail   = document.getElementById('email');
+        var campoNasc    = document.getElementById('nascimento');
+        var campoNova    = document.getElementById('novaSenha');
+        var campoConfirm = document.getElementById('confirmarSenha');
+        var mensagemErro = document.getElementById('mensagemErro');
+        var btnModalOk   = document.getElementById('btnModalOk');
+        var modalSucesso = new bootstrap.Modal(document.getElementById('modalSenhaRedefinida'));
+
+        /* ----------------------------------------------------------
+           Inicialização
+           ---------------------------------------------------------- */
+        campoNasc.max = new Date().toISOString().split('T')[0];
+
+        /* ----------------------------------------------------------
+           Funções auxiliares
+           ---------------------------------------------------------- */
+        function mostrarErro(texto) {
+            mensagemErro.textContent = texto;
+            mensagemErro.hidden = false;
+        }
+
+        function limparErro() {
+            mensagemErro.hidden = true;
+        }
+
+        function validarCampos() {
+            var email = campoEmail.value.trim();
+            var nascimento = campoNasc.value;
+            var nova = campoNova.value;
+            var confirmar = campoConfirm.value;
+
+            if (!email || !nascimento || !nova || !confirmar) {
+                return 'Preencha todos os campos.';
+            }
+            if (nova.length < 8) {
+                return 'A nova senha deve ter no mínimo 8 caracteres.';
+            }
+            if (nova !== confirmar) {
+                return 'As senhas não coincidem.';
+            }
+            return null;
+        }
+
+        /* ----------------------------------------------------------
+           Envio do formulário
+           ---------------------------------------------------------- */
+        formulario.addEventListener('submit', async function (evento) {
+            evento.preventDefault();
+            limparErro();
+
+            var erroValidacao = validarCampos();
+            if (erroValidacao) {
+                mostrarErro(erroValidacao);
+                return;
+            }
+
+            var resultado = await redefinirSenha(
+                campoEmail.value.trim(),
+                campoNasc.value,
+                campoNova.value
+            );
+
+            if (!resultado.ok) {
+                mostrarErro(resultado.erro);
+                return;
+            }
+
+            modalSucesso.show();
+        });
+
+        /* ----------------------------------------------------------
+           Botão OK do modal: volta para o login
+           ---------------------------------------------------------- */
+        btnModalOk.addEventListener('click', function () {
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>
